@@ -1,0 +1,102 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{tcolorbox}
+\tcbuselibrary{listings}
+
+\newtcblisting{rcode}{
+    listing only,
+    colback=gray!5,
+    colframe=gray!20,
+    boxrule=0.4pt,
+    sharp corners,
+    listing options={
+        language=R,
+        basicstyle=\ttfamily\footnotesize,
+        breaklines=true,
+        showstringspaces=false,
+        literate=
+            {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'{\i}}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+            {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+            {à}{{\`a}}1 {è}{{\`e}}1 {ì}{{\`\i}}1 {ò}{{\`o}}1 {ù}{{\`u}}1
+            {À}{{\`A}}1 {È}{{\`E}}1 {Ì}{{\`I}}1 {Ò}{{\`O}}1 {Ù}{{\`U}}1
+            {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ç}{{\c c}}1 {Ç}{{\c C}}1
+            {ü}{{\"u}}1 {Ü}{{\"U}}1
+    }
+}
+
+\title{Sesión 2 : Regresión}
+\author{
+    Daniel Fuertes\\
+    %\texttt{student1@example.com}
+    \and
+    Oscar Moreno\\
+    %\texttt{student2@example.com}
+    \and
+    Marc Torres\\
+    %\texttt{student3@example.com}
+}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{tcolorbox}[colback=gray!20,colframe=gray!20, sharp corners]
+1. Enumere cuales son las hipótesis que asumimos al hacer una regresión múltiple entre una variable de respuesta 
+$y$, y unas variables predictoras, $x_1, \dots, x_p$.   
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[colback=gray!20,colframe=gray!20, sharp corners]
+2. En un modelo de regresión, como se calcula y como se interpreta el coeficiente de determinación $R^2$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=gray!20,colframe=gray!20, sharp corners]
+3. Lea el fichero $BCNpisos.txt$. Del fichero resultante seleccione $2/3$ partes como muestra de training 
+y la tercera parte restante como muestra test.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=gray!20,colframe=gray!20, sharp corners]
+4. Con la muestra de training, efectúe la representación gráfica de la variable “Valor” 
+respecto del resto de variables del fichero. Calcule la correlación entre la variable “Valor” y el resto de variables.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=gray!20,colframe=gray!20, sharp corners]
+5. Efectúe la regresión simple de la variable “Valor” respecto de la “Superficie”. 
+A continuación añada a la regresión la variable “Número de dormitorios”. 
+Es significativa esta variable una vez que el modelo ya contiene la variable “Superficie”. 
+Ver tabla ANOVA; y la ganancia etc.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=gray!20,colframe=gray!20, sharp corners]
+6. Encuentre la regresión óptima. ¿Cuál es el valor del $R^2$ alcanzado?. 
+¿Y cuál el valor del $R^2$ por validación cruzada “leave one out”?  Del modelo optimo comparar AIC y RLOO
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=gray!20,colframe=gray!20, sharp corners]
+7. Realice el análisis de los residuos. ¿Son normales los residuos?, 
+¿Existe alguna relación de dependencia con los valores ajustados?. ¿Existe heterocedasticidad?. 
+¿Existen observaciones influyentes?
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=gray!20,colframe=gray!20, sharp corners]
+8. Obtenga el valor del $R^2$ de predicción en la muestra test.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=gray!20,colframe=gray!20, sharp corners]
+9. Obtenga el fichero con las predicciones del valor de las viviendas con su intervalo de confianza del 95\%, 
+para los pisos de la muestra test. Ver sólo las primeras predicciones
+\end{tcolorbox}
+
+\end{document}
+
+

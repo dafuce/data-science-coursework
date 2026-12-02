@@ -41,7 +41,7 @@ get_sample_scaled() %>% as.numeric() %>% density_plot_and_max()
 
 options(width = 400) # consola mas ancha para ver bien el summary
 
-pisos <- read.table("data/bcn_pisos.txt", header = TRUE, stringsAsFactors = TRUE)
+pisos <- read.table("data/bcn_pisos.txt", header = TRUE, stringsAsFactors = TRUE) # ajustar path as needed
 
 #renombrar los levels para que queden bonitos
 
