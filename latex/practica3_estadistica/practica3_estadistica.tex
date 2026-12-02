@@ -33,7 +33,7 @@
     }
 }
 
-\title{Sesión 2 : Regresión}
+\title{Sesión 3 : Regresión}
 \author{
     Daniel Fuertes\\
     %\texttt{student1@example.com}
@@ -54,22 +54,50 @@
 1. Enumere cuales son las hipótesis que asumimos al hacer una regresión múltiple entre una variable de respuesta 
 $y$, y unas variables predictoras, $x_1, \dots, x_p$.   
 \end{tcolorbox}
-
+Al plantear un modelo de regresión lineal múltiple $y = \beta_0 + \beta_1 x_1 + \dots + \beta_p x_p + \varepsilon$, asumimos las siguientes hipótesis:
+\begin{itemize}
+    \item Linealidad: la relación entre la variable de respuesta y las variables predictoras es lineal.
+    \item Independencia: los errores $\varepsilon$ son independientes entre sí.
+    \item Homocedasticidad: los errores $\varepsilon$ tienen varianza constante.
+    \item Normalidad de los errores: los errores $\varepsilon$ se distribuyen normalmente con media cero.
+    \item No multicolinealidad: las variables predictoras $x_1, \dots x_p$ son linealmente independientes entre sí.
+\end{itemize}
 
 \begin{tcolorbox}[colback=gray!20,colframe=gray!20, sharp corners]
 2. En un modelo de regresión, como se calcula y como se interpreta el coeficiente de determinación $R^2$.
 \end{tcolorbox}
+
+El $R^2$ se obtiene a partir de la descomposición de la suma de cuadrados total en suma de cuadrados explicada por el modelo y suma de cuadrados residual:
+\[
+TSS = ESS + RSS.
+\]
+A partir de aquí, $R^2$ se define como la proporción de la variabilidad total explicada por el modelo:
+\[
+R^2 = \frac{ESS}{TSS} = 1- \frac{RSS}{TSS} = 1 - \frac{\sum_{i=1}^{n} (y_i - \hat{y}_i)^2}{\sum_{i=1}^{n} (y_i - \bar{y})^2}.
+\]
+donde $y_i$ son los valores observados, $\hat{y}_i$ los valores predichos por el modelo y $\bar{y}$ la media muestral de la variable respuesta.
+
+Se interpreta como la fracción de variabilidad de la variable de respuesta explicada por las variables predictoras. Un $R^2$ cercano a 1 indica mejor ajuste del modelo a los datos, mientras que un $R^2$ cercano a 0 indica baja capacidad explicativa.
+
 
 \begin{tcolorbox}[colback=gray!20,colframe=gray!20, sharp corners]
 3. Lea el fichero $BCNpisos.txt$. Del fichero resultante seleccione $2/3$ partes como muestra de training 
 y la tercera parte restante como muestra test.
 \end{tcolorbox}
 
+\begin{rcode}
+
+\end{rcode}
+
 \begin{tcolorbox}[colback=gray!20,colframe=gray!20, sharp corners]
 4. Con la muestra de training, efectúe la representación gráfica de la variable “Valor” 
 respecto del resto de variables del fichero. Calcule la correlación entre la variable “Valor” y el resto de variables.
 \end{tcolorbox}
 
+\begin{rcode}
+
+\end{rcode}
+    
 \begin{tcolorbox}[colback=gray!20,colframe=gray!20, sharp corners]
 5. Efectúe la regresión simple de la variable “Valor” respecto de la “Superficie”. 
 A continuación añada a la regresión la variable “Número de dormitorios”. 
