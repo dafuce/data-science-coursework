@@ -1,4 +1,4 @@
-# Clase 1 - Introducción a Python 
+# Practica - Técnicas avanzadasde python para  
 # Daniel Fuertes
 
 import json
